@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms · Paveris Hawkridge Veranda</title>
+  <!-- Fonts: elegant serif + modern grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- RESET & GLOBAL (same as index) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #faf7f0;
+      color: #1f2a2b;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 0.75rem;
+    }
+
+    /* ----- BRAND · COLOUR · TYPOGRAPHY ----- */
+    :root {
+      --ink: #1f2a2b;
+      --paper: #faf7f0;
+      --stone: #d9d2c5;
+      --lichen: #8b9a7a;
+      --terracotta: #b55a3b;
+      --dust: #e8dfd3;
+      --shadow: 0 20px 40px -12px rgba(0,0,0,0.08), 0 8px 24px -6px rgba(0,0,0,0.02);
+      --radius-card: 1.25rem;
+      --radius-sm: 0.5rem;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    h1 { font-size: 3.6rem; line-height: 1.1; }
+    h2 { font-size: 2.6rem; line-height: 1.2; }
+    h3 { font-size: 1.8rem; line-height: 1.3; }
+    .serif { font-family: 'DM Serif Display', serif; }
+    .label { 
+      font-size: 0.7rem; 
+      text-transform: uppercase; 
+      letter-spacing: 0.08em; 
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+
+    /* ----- NAVIGATION (same as index) ----- */
+    .nav-shelf {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 1rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(31,42,43,0.06);
+    }
+    .nav-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.2rem 1rem 0.1rem 1.2rem;
+      border-radius: 3rem;
+      display: inline-block;
+      line-height: 1.4;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .nav-brand span { font-weight: 300; color: var(--stone); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      list-style: none;
+    }
+    .nav-links a { 
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { border-bottom-color: var(--terracotta); }
+    .nav-archive {
+      background: var(--dust);
+      padding: 0.3rem 1.2rem;
+      border-radius: 2rem;
+      font-weight: 600;
+    }
+
+    /* ----- TERMS PAGE SPECIFIC STYLES (mirrors about layout) ----- */
+    .terms-header {
+      margin: 3rem 0 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: end;
+      border-bottom: 2px solid var(--stone);
+      padding-bottom: 2.5rem;
+    }
+    .terms-header h1 {
+      font-size: 3.8rem;
+      line-height: 1.0;
+    }
+    .terms-header p {
+      font-size: 1.2rem;
+      color: #3d4a4b;
+      font-weight: 300;
+      border-left: 3px solid var(--lichen);
+      padding-left: 1.5rem;
+    }
+
+    .terms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin: 3rem 0 4rem;
+    }
+    .terms-card {
+      background: white;
+      border-radius: var(--radius-card);
+      padding: 2rem 2rem 2.2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(2px);
+      transition: all 0.2s;
+    }
+    .terms-card:nth-child(1) { background: #f3efe8; border-radius: 2rem 0.5rem 2rem 0.5rem; }
+    .terms-card:nth-child(2) { background: #eae4db; border-radius: 0.5rem 2rem 0.5rem 2rem; }
+    .terms-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .terms-card .stat {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem;
+      color: var(--terracotta);
+      line-height: 1;
+      margin: 0.5rem 0 0.2rem;
+    }
+    .terms-card ul {
+      list-style: none;
+      margin: 1rem 0 0;
+    }
+    .terms-card ul li {
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.03);
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .terms-card ul li::before {
+      content: "·";
+      color: var(--terracotta);
+      font-weight: 700;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .terms-block {
+      background: #f5f0e9;
+      border-radius: 2.5rem;
+      padding: 2.8rem 3rem;
+      margin: 2rem 0 4rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      box-shadow: inset 0 1px 20px rgba(0,0,0,0.02);
+    }
+    .terms-block h2 {
+      font-size: 2.6rem;
+      line-height: 1.1;
+    }
+    .terms-block p {
+      font-size: 1.1rem;
+      color: #3f4b4c;
+    }
+
+    .terms-full {
+      margin: 3rem 0 2rem;
+      background: #fcf9f4;
+      padding: 2.5rem 3rem;
+      border-radius: 2rem;
+      border: 1px solid var(--dust);
+    }
+    .terms-full h4 {
+      font-size: 1.6rem;
+      margin: 1.8rem 0 0.5rem;
+    }
+    .terms-full h4:first-of-type { margin-top: 0; }
+    .terms-full p {
+      margin-bottom: 1rem;
+      color: #2d3a3b;
+    }
+    .terms-full ul {
+      list-style: none;
+      margin: 0.5rem 0 1.5rem;
+    }
+    .terms-full ul li {
+      padding: 0.25rem 0;
+      display: flex;
+      gap: 0.75rem;
+    }
+    .terms-full ul li::before {
+      content: "—";
+      color: var(--lichen);
+      font-weight: 300;
+    }
+
+    /* footer same as index */
+    .footer-handcrafted {
+      margin-top: 5rem;
+      border-top: 1px solid var(--stone);
+      padding: 3rem 0 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .footer-handcrafted .brand-footer {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+    }
+    .footer-handcrafted .brand-footer small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: #5b6869;
+      margin-top: 0.4rem;
+    }
+    .footer-handcrafted .col a {
+      display: block;
+      font-size: 0.85rem;
+      color: #3f4b4c;
+      margin: 0.3rem 0;
+      border-bottom: 1px dotted transparent;
+      transition: 0.1s;
+      width: fit-content;
+    }
+    .footer-handcrafted .col a:hover { border-bottom-color: var(--terracotta); }
+    .btn-ghost {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid var(--ink);
+      padding: 0.4rem 1.4rem;
+      border-radius: 3rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: 0.2s;
+      margin-top: 1rem;
+    }
+    .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+    /* responsive */
+    @media (max-width: 1000px) {
+      .terms-header { grid-template-columns: 1fr; gap: 0.5rem; }
+      .terms-grid { grid-template-columns: 1fr; }
+      .terms-block { grid-template-columns: 1fr; }
+      .footer-handcrafted { grid-template-columns: 1fr 1fr; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+    }
+    @media (max-width: 650px) {
+      .terms-header h1 { font-size: 2.8rem; }
+      .footer-handcrafted { grid-template-columns: 1fr; }
+      .terms-full { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- UNIQUE NAV (identical to index) -->
+  <nav class="nav-shelf">
+    <div class="nav-brand">Paveris<span>·</span>Hawkridge</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html" style="border-bottom-color: var(--terracotta);">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li> 
+      <li><a href="disclaimer.html">Disclaimer</a></li>
+      <li><a href="categories.html">Categories</a></li>
+    </ul>
+  </nav>
+
+  <!-- TERMS HEADER -->
+  <header class="terms-header">
+    <h1>Terms of<br>Use & Privacy</h1>
+    <p>Your use of the Paveris Hawkridge Veranda constitutes acceptance of these terms. We value transparency, integrity, and the quiet rhythm of honest practice.</p>
+  </header>
+
+  <!-- TERMS GRID: summary cards -->
+  <section class="terms-grid">
+    <div class="terms-card">
+      <span class="label">Core principles</span>
+      <h3>Gardeners' code</h3>
+      <p>Our terms are built on respect — for content, for community, and for the natural world. We keep it simple, fair, and rooted in common sense.</p>
+      <div class="stat">📜</div>
+      <ul>
+        <li>Content is for personal, non‑commercial use</li>
+        <li>Attribution required for any reproduction</li>
+        <li>We reserve the right to update terms</li>
+      </ul>
+    </div>
+    <div class="terms-card">
+      <span class="label">Privacy at a glance</span>
+      <h3>Your data, your ground</h3>
+      <p>We collect minimal data — only what is needed to improve your experience. No selling, no sharing, no surprises.</p>
+      <div class="stat">🛡️</div>
+      <ul>
+        <li>Cookies used for analytics & preferences</li>
+        <li>Email addresses never shared</li>
+        <li>You can opt out anytime</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TERMS BLOCK (mission-like) -->
+  <div class="terms-block">
+    <div>
+      <span class="label">Our commitment</span>
+      <h2>We treat your trust like heirloom seeds.</h2>
+      <p style="margin-top: 0.8rem;">These terms are designed to protect both you and the integrity of the Veranda. We believe in clear language, fair use, and the enduring value of good faith.</p>
+      <a href="#" class="btn-ghost">Read full legal →</a>
+    </div>
+    <div style="background: var(--stone); border-radius: 2rem; padding: 2rem 1.5rem; text-align: center; font-family: 'DM Serif Display', serif; box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);">
+      <div style="font-size: 3rem; color: var(--terracotta);">⚖️</div>
+      <p style="font-size: 1.2rem; font-style: italic; max-width: 300px; margin: 0 auto;">“Good terms are like good soil — they support growth without constraint.”</p>
+      <div style="margin-top: 1rem; font-size: 0.8rem; font-family: 'Inter', sans-serif; font-weight: 300;">— Veranda editorial</div>
+    </div>
+  </div>
+
+  <!-- TERMS FULL: detailed terms & privacy -->
+  <section class="terms-full">
+    <h4>1. Acceptance of Terms</h4>
+    <p>By accessing and using the Paveris Hawkridge Veranda website, you agree to be bound by these Terms of Use and our Privacy Policy. If you do not agree, please refrain from using the site.</p>
+
+    <h4>2. Use of Content</h4>
+    <p>All articles, photographs, illustrations, and other materials published on this site are the intellectual property of Paveris Hawkridge Veranda, unless otherwise noted. You may:</p>
+    <ul>
+      <li>Read, share, and cite content for personal, educational, or non‑commercial purposes.</li>
+      <li>Republish short excerpts with clear attribution and a link back to the original article.</li>
+    </ul>
+    <p>Any commercial use, reproduction, or distribution without prior written consent is strictly prohibited.</p>
+
+    <h4>3. User Contributions</h4>
+    <p>We welcome thoughtful comments and correspondence. By submitting any material (comments, messages, or guest content), you grant us a non‑exclusive, royalty‑free license to publish, edit, or remove it at our discretion. You retain ownership, but we may use it to enrich the Veranda’s archive.</p>
+
+    <h4>4. Privacy & Data Collection</h4>
+    <p>We collect only the data you voluntarily provide (e.g., email address for newsletters) and standard analytics (via cookies) to understand how our content is consumed. We do not sell, trade, or rent your personal information. For more details, see our <a href="privacy.html" style="border-bottom:1px solid var(--lichen);">Privacy Policy</a> and <a href="cookies.html" style="border-bottom:1px solid var(--lichen);">Cookies Policy</a>.</p>
+
+    <h4>5. Cookies</h4>
+    <p>This site uses cookies to enhance user experience and gather anonymous usage data. You can manage your cookie preferences through your browser settings. By continuing to browse, you consent to our use of cookies.</p>
+
+    <h4>6. External Links</h4>
+    <p>The Veranda may link to third‑party websites for reference or further reading. We are not responsible for the content or privacy practices of those sites, and you access them at your own risk.</p>
+
+    <h4>7. Disclaimer of Warranties</h4>
+    <p>All content is provided “as is” for informational and educational purposes. While we strive for accuracy, we make no guarantees regarding completeness, reliability, or suitability for any specific purpose. Gardening advice is based on our experience; your results may vary.</p>
+
+    <h4>8. Limitation of Liability</h4>
+    <p>In no event shall Paveris Hawkridge Veranda or its contributors be liable for any damages arising out of the use or inability to use the site or its content, including but not limited to loss of data, crops, or goodwill.</p>
+
+    <h4>9. Changes to Terms</h4>
+    <p>We reserve the right to update these Terms of Use at any time. Changes will be posted on this page with an updated revision date. Continued use constitutes acceptance of the revised terms.</p>
+
+    <h4>10. Governing Law</h4>
+    <p>These terms shall be governed by and construed in accordance with the laws of the jurisdiction where Paveris Hawkridge Veranda operates, without regard to conflict of law principles.</p>
+
+    <p style="margin-top: 2rem; font-size: 0.9rem; color: #5b6869;"><strong>Last updated:</strong> August 2026</p>
+  </section>
+
+  <!-- FOOTER (identical to index) -->
+  <footer class="footer-handcrafted">
+    <div class="brand-footer">
+      Paveris · Hawkridge
+      <small>Veranda notebook · established 2026</small>
+      <div style="margin-top:0.8rem; display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="#" style="font-size:0.7rem;">Editorial Policy</a>
+        <a href="#" style="font-size:0.7rem;">Privacy</a>
+        <a href="#" style="font-size:0.7rem;">Terms</a>
+        <a href="#" style="font-size:0.7rem;">Cookies</a>
+        <a href="#" style="font-size:0.7rem;">Disclaimer</a>
+      </div>
+    </div>
+    <div class="col">
+      <strong style="font-weight:600;">Explore</strong>
+      <a href="#">Blog</a>
+      <a href="#">Categories</a>
+      <a href="#">Authors</a>
+      <a href="#">Archive</a>
+      <a href="#">Resources</a>
+    </div>
+    <div class="col">
+      <strong style="font-weight:600;">Info</strong>
+      <a href="about.html">About</a>
+      <a href="#">Contact</a>
+      <a href="#">FAQ</a>
+      <a href="#">Sitemap</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+    <div class="col">
+      <strong style="font-weight:600;">Legal</strong>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">Editorial Policy</a>
+    </div>
+  </footer>
+
+  <div style="text-align:center; font-size:0.6rem; color:#9aa7a8; padding:1.5rem 0 0.5rem; border-top:1px solid var(--stone); margin-top:1rem;">
+    Paveris Hawkridge Veranda · an authority garden notebook · 1500–3000 word articles · 90% content, 10% images
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paveris Hawkridge Veranda · The Garden Notebook</title>
+  <!-- Fonts: elegant serif + modern grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- RESET & GLOBAL ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #faf7f0;
+      color: #1f2a2b;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 0.75rem;
+    }
+
+    /* ----- BRAND · COLOUR · TYPOGRAPHY ----- */
+    :root {
+      --ink: #1f2a2b;
+      --paper: #faf7f0;
+      --stone: #d9d2c5;
+      --lichen: #8b9a7a;
+      --terracotta: #b55a3b;
+      --dust: #e8dfd3;
+      --shadow: 0 20px 40px -12px rgba(0,0,0,0.08), 0 8px 24px -6px rgba(0,0,0,0.02);
+      --radius-card: 1.25rem;
+      --radius-sm: 0.5rem;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    h1 { font-size: 3.6rem; line-height: 1.1; }
+    h2 { font-size: 2.6rem; line-height: 1.2; }
+    h3 { font-size: 1.8rem; line-height: 1.3; }
+    .serif { font-family: 'DM Serif Display', serif; }
+    .label { 
+      font-size: 0.7rem; 
+      text-transform: uppercase; 
+      letter-spacing: 0.08em; 
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+
+    /* ----- UNIQUE NAVIGATION (floating shelf) ----- */
+    .nav-shelf {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 1rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(31,42,43,0.06);
+    }
+    .nav-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.2rem 1rem 0.1rem 1.2rem;
+      border-radius: 3rem;
+      display: inline-block;
+      line-height: 1.4;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .nav-brand span { font-weight: 300; color: var(--stone); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+    .nav-links a { 
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { border-bottom-color: var(--terracotta); }
+    .nav-archive {
+      background: var(--dust);
+      padding: 0.3rem 1.2rem;
+      border-radius: 2rem;
+      font-weight: 600;
+    }
+
+    /* ----- HOMEPAGE · HANDCRAFTED SECTIONS ----- */
+    /* 1. Notebook header (not hero) */
+    .notebook-header {
+      margin: 4rem 0 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: end;
+      border-bottom: 2px solid var(--stone);
+      padding-bottom: 2.5rem;
+    }
+    .notebook-header h1 {
+      font-size: 3.8rem;
+      line-height: 1.0;
+    }
+    .notebook-header p {
+      font-size: 1.2rem;
+      color: #3d4a4b;
+      font-weight: 300;
+      border-left: 3px solid var(--lichen);
+      padding-left: 1.5rem;
+    }
+
+    /* 2. Editorial grid — different cards */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.8rem;
+      margin: 3.5rem 0 5rem;
+    }
+    .editorial-card {
+      background: white;
+      border-radius: var(--radius-card);
+      padding: 1.8rem 1.5rem 2rem;
+      box-shadow: var(--shadow);
+      transition: all 0.2s;
+      border: 1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(2px);
+    }
+    .editorial-card:nth-child(1) { background: #f3efe8; border-radius: 2rem 0.5rem 2rem 0.5rem; }
+    .editorial-card:nth-child(2) { background: #eae4db; border-radius: 0.5rem 2rem 0.5rem 2rem; }
+    .editorial-card:nth-child(3) { background: #f7f2ea; border-radius: 2.5rem 0.5rem 0.5rem 2.5rem; }
+    .editorial-card:nth-child(4) { background: #ede8df; border-radius: 0.5rem 2.5rem 2.5rem 0.5rem; }
+    .editorial-card .category-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--terracotta);
+      background: rgba(181,90,59,0.08);
+      padding: 0.2rem 0.8rem;
+      border-radius: 2rem;
+    }
+    .editorial-card h3 {
+      margin: 0.5rem 0 0.3rem;
+      font-size: 1.4rem;
+    }
+    .editorial-card .excerpt {
+      font-size: 0.9rem;
+      color: #3f4b4c;
+    }
+    .editorial-card .meta {
+      margin-top: 1.2rem;
+      font-size: 0.75rem;
+      color: #6d7a7b;
+      display: flex;
+      gap: 0.8rem;
+      border-top: 1px dashed rgba(0,0,0,0.05);
+      padding-top: 0.8rem;
+    }
+
+    /* 3. Split screen · knowledge hub */
+    .split-hub {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+      margin: 4rem 0 5rem;
+      background: var(--paper);
+      border-radius: 2.5rem;
+      padding: 2.5rem 2.8rem;
+      background: #f5f0e9;
+      box-shadow: inset 0 1px 20px rgba(0,0,0,0.02);
+    }
+    .split-hub .left {
+      border-right: 1px solid rgba(31,42,43,0.08);
+      padding-right: 2.5rem;
+    }
+    .split-hub .left h2 { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .split-hub .left .stat {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.2rem;
+      color: var(--terracotta);
+      line-height: 1;
+      margin-top: 0.5rem;
+    }
+    .split-hub .right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .hub-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      border-bottom: 1px solid rgba(0,0,0,0.03);
+      padding-bottom: 0.8rem;
+    }
+    .hub-item .num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      color: var(--stone);
+      width: 2.5rem;
+    }
+    .hub-item p { font-weight: 400; font-size: 1.05rem; }
+
+    /* 4. Floating cards · timeline style */
+    .floating-timeline {
+      margin: 5rem 0 4rem;
+      position: relative;
+    }
+    .floating-timeline::before {
+      content: '';
+      position: absolute;
+      left: 2rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--stone);
+    }
+    .timeline-card {
+      background: white;
+      border-radius: 1.8rem 0.5rem 1.8rem 0.5rem;
+      padding: 1.8rem 2rem;
+      box-shadow: var(--shadow);
+      max-width: 70%;
+      margin: 1.8rem 0 1.8rem 4.5rem;
+      border-left: 6px solid var(--lichen);
+    }
+    .timeline-card:nth-child(even) {
+      margin-left: 10rem;
+      border-left-color: var(--terracotta);
+      border-radius: 0.5rem 1.8rem 0.5rem 1.8rem;
+    }
+    .timeline-card .date {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      letter-spacing: 0.05em;
+    }
+    .timeline-card h3 { font-size: 1.6rem; margin: 0.2rem 0; }
+
+    /* 5. Infographic + article teaser */
+    .featured-article {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+      background: #f1ece2;
+      border-radius: 3rem 1rem 3rem 1rem;
+      padding: 2.5rem;
+      margin: 4rem 0;
+      align-items: center;
+    }
+    .featured-article .infographic {
+      background: #d9d2c5;
+      border-radius: 2rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-family: 'DM Serif Display', serif;
+      color: var(--ink);
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+    }
+    .featured-article .infographic .big-number {
+      font-size: 4.5rem;
+      line-height: 1;
+      color: var(--terracotta);
+    }
+    .featured-article .infographic p { font-size: 0.9rem; margin-top: 0.5rem; }
+
+    /* 6. Footer · unique */
+    .footer-handcrafted {
+      margin-top: 5rem;
+      border-top: 1px solid var(--stone);
+      padding: 3rem 0 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .footer-handcrafted .brand-footer {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+    }
+    .footer-handcrafted .brand-footer small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: #5b6869;
+      margin-top: 0.4rem;
+    }
+    .footer-handcrafted .col a {
+      display: block;
+      font-size: 0.85rem;
+      color: #3f4b4c;
+      margin: 0.3rem 0;
+      border-bottom: 1px dotted transparent;
+      transition: 0.1s;
+      width: fit-content;
+    }
+    .footer-handcrafted .col a:hover { border-bottom-color: var(--terracotta); }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 1000px) {
+      .notebook-header { grid-template-columns: 1fr; gap: 0.5rem; }
+      .editorial-grid { grid-template-columns: 1fr 1fr; }
+      .split-hub { grid-template-columns: 1fr; }
+      .featured-article { grid-template-columns: 1fr; }
+      .footer-handcrafted { grid-template-columns: 1fr 1fr; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .timeline-card { max-width: 90%; margin-left: 2rem; }
+      .timeline-card:nth-child(even) { margin-left: 4rem; }
+    }
+    @media (max-width: 650px) {
+      .editorial-grid { grid-template-columns: 1fr; }
+      .footer-handcrafted { grid-template-columns: 1fr; }
+      .notebook-header h1 { font-size: 2.8rem; }
+    }
+
+    /* misc */
+    .btn-ghost {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid var(--ink);
+      padding: 0.4rem 1.4rem;
+      border-radius: 3rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+    .mt-2 { margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- UNIQUE NAV -->
+  <nav class="nav-shelf">
+    <div class="nav-brand">Paveris<span>·</span>Hawkridge</div>
+    <div class="nav-links">
+       <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li> 
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+  </nav>
+
+  <!-- HOMEPAGE · NOTEBOOK HEADER -->
+  <header class="notebook-header">
+    <h1>The Veranda<br>Notebook</h1>
+    <p>Observations on soil, season, and the quiet craft of gardening — a field log for the curious.</p>
+  </header>
+
+  <!-- EDITORIAL GRID · 4 cards different backgrounds -->
+  <section class="editorial-grid">
+    <div class="editorial-card">
+      <span class="category-tag">Soil · Science</span>
+      <h3>Mycelial networks in raised beds</h3>
+      <p class="excerpt">How fungi communicate root systems, and what it means for your harvest.</p>
+      <div class="meta">6 min read · May 2026</div>
+    </div>
+    <div class="editorial-card">
+      <span class="category-tag">Design · Layout</span>
+      <h3>Hawkridge’s herb spiral</h3>
+      <p class="excerpt">A step-by-step guide to building a self-watering, microclimate herb garden.</p>
+      <div class="meta">12 min read · April 2026</div>
+    </div>
+    <div class="editorial-card">
+      <span class="category-tag">History · Lore</span>
+      <h3>The lost gardens of Paveris</h3>
+      <p class="excerpt">Unearthing 18th-century veranda cultivation techniques.</p>
+      <div class="meta">9 min read · March 2026</div>
+    </div>
+    <div class="editorial-card">
+      <span class="category-tag">Seasonal</span>
+      <h3>Late-summer pruning</h3>
+      <p class="excerpt">When to cut back, when to wait: a decision framework.</p>
+      <div class="meta">5 min read · February 2026</div>
+    </div>
+  </section>
+
+  <!-- SPLIT SCREEN · KNOWLEDGE HUB -->
+  <section class="split-hub">
+    <div class="left">
+      <span class="label">Knowledge hub</span>
+      <h2>Field notes &<br>methodologies</h2>
+      <p>Curated from 20+ years of veranda gardening, soil trials, and botanical observation.</p>
+      <div class="stat">1,247</div>
+      <div style="font-size:0.8rem; color:#4d5a5b;">archived observations</div>
+      <a href="#" class="btn-ghost" style="margin-top:1.5rem;">Browse all →</a>
+    </div>
+    <div class="right">
+      <div class="hub-item"><span class="num">01</span><p>Companion planting index — 47 proven pairs</p></div>
+      <div class="hub-item"><span class="num">02</span><p>Water-wise: dry-climate veranda strategies</p></div>
+      <div class="hub-item"><span class="num">03</span><p>Soil pH and microbial activity: a visual guide</p></div>
+      <div class="hub-item"><span class="num">04</span><p>Perennial vegetables for small spaces</p></div>
+      <div class="hub-item"><span class="num">05</span><p>Seasonal sowing calendar (southern hemisphere)</p></div>
+    </div>
+  </section>
+
+  <!-- FLOATING TIMELINE · long-form teasers -->
+  <section class="floating-timeline">
+    <div class="timeline-card">
+      <div class="date">✦ feature article · 2200 words</div>
+      <h3>Building a veranda micro-orchard</h3>
+      <p>From citrus to figs: container selection, pruning, and winter protection. Includes a comparison table of 10 dwarf varieties.</p>
+    </div>
+    <div class="timeline-card">
+      <div class="date">✦ deep dive · 2800 words</div>
+      <h3>No-dig gardening: myths and mechanics</h3>
+      <p>How to layer compost, suppress weeds, and build soil structure without turning a spade. With step-by-step photo guide.</p>
+    </div>
+    <div class="timeline-card">
+      <div class="date">✦ expert advice · 1900 words</div>
+      <h3>Pest management with botanical teas</h3>
+      <p>Nettle, comfrey, and yarrow infusions — recipes and application rates for common garden pests.</p>
+    </div>
+  </section>
+
+  <!-- FEATURED ARTICLE · with infographic -->
+  <section class="featured-article">
+    <div class="infographic">
+      <div class="big-number">86%</div>
+      <p>increase in beneficial insects <br>after implementing Hawkridge’s native plant perimeter</p>
+      <div style="margin-top:1rem; background:var(--paper); padding:0.5rem; border-radius:2rem; font-size:0.7rem;">Infographic · companion planting</div>
+    </div>
+    <div>
+      <span class="label">Feature · long-form</span>
+      <h2 style="font-size:2.2rem;">The Pollinator Corridor</h2>
+      <p style="margin:0.5rem 0 1rem;">A 3-year case study from Paveris Hawkridge Veranda, tracking 28 native species and their impact on vegetable yield.</p>
+      <p style="font-size:0.95rem; color:#3f4b4c;">Includes tables, seasonal charts, and a step-by-step guide to creating your own corridor.  <strong>Read more →</strong></p>
+    </div>
+  </section>
+
+  <!-- FOOTER · handcrafted -->
+  <footer class="footer-handcrafted">
+    <div class="brand-footer">
+      Paveris · Hawkridge
+      <small>Veranda notebook · established 2026</small>
+      <div style="margin-top:0.8rem; display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="#" style="font-size:0.7rem;">Editorial Policy</a>
+        <a href="#" style="font-size:0.7rem;">Privacy</a>
+        <a href="#" style="font-size:0.7rem;">Terms</a>
+        <a href="#" style="font-size:0.7rem;">Cookies</a>
+        <a href="#" style="font-size:0.7rem;">Disclaimer</a>
+      </div>
+    </div>
+    <div class="col">
+      <strong style="font-weight:600;">Explore</strong>
+      <a href="#">Blog</a>
+      <a href="#">Categories</a>
+      <a href="#">Authors</a>
+      <a href="#">Archive</a>
+      <a href="#">Resources</a>
+    </div>
+    <div class="col">
+      <strong style="font-weight:600;">Info</strong>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">FAQ</a>
+      <a href="#">Sitemap</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+    <div class="col">
+      <strong style="font-weight:600;">Legal</strong>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">Editorial Policy</a>
+    </div>
+  </footer>
+
+  <!-- tiny note: all pages exist as links, content is long-form ready -->
+  <div style="text-align:center; font-size:0.6rem; color:#9aa7a8; padding:1.5rem 0 0.5rem; border-top:1px solid var(--stone); margin-top:1rem;">
+    Paveris Hawkridge Veranda · an authority garden notebook · 1500–3000 word articles · 90% content, 10% images
+  </div>
+</div>
+</body>
+</html>
